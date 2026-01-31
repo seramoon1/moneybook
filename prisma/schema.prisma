@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model TB_USER {
+  user_id String   @id
+  user_nm String
+  user_pw String
+  reg_dt  DateTime @default(now())
+  mod_dt  DateTime?
+  reg_id  String?
+  mod_id  String?
+
+  moneybooks TB_MONEYBOOK[]
+}
+
+model TB_MONEYBOOK {
+  mnybk_id         Int      @id @default(autoincrement())
+  user_id          String
+  mnybk_type       String
+  mnybk_category   String
+  mnybk_ctgry_detl String?
+  mnybk_dt         DateTime
+  mnybk_payment    String?
+  mnybk_memo       String?
+  reg_dt           DateTime @default(now())
+  mod_dt           DateTime?
+
+  user TB_USER @relation(fields: [user_id], references: [user_id])
+}
