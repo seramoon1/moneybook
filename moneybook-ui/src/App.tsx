@@ -1,19 +1,13 @@
-import { mockMoneybooks } from './mock/moneybook';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import MoneybookPage from "./pages/MoneybookPage";
 
 function App() {
   return (
-    <div style={{ padding: 20 }}>
-      <h2>가계부</h2>
-
-      <ul>
-        {mockMoneybooks.map(item => (
-          <li key={item.id}>
-            [{item.type}] {item.category} - {item.amount.toLocaleString()}원
-            {item.memo && ` (${item.memo})`}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/moneybook" element={<MoneybookPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
